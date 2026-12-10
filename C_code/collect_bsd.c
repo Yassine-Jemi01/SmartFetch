@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -36,6 +37,7 @@ static int count_entries(const char *path) {
     return count;
 }
 
+#if defined(__FreeBSD__) || defined(__OpenBSD__)
 static int count_command_lines(const char *command) {
     FILE *fp = popen(command, "r");
     if (!fp) return -1;
@@ -47,6 +49,7 @@ static int count_command_lines(const char *command) {
     int status = pclose(fp);
     return status == 0 ? count : -1;
 }
+#endif
 
 static void collect_uptime(SystemData *data) {
     struct timeval boot_time;

@@ -1,3 +1,5 @@
+#define _GNU_SOURCE
+#include <strings.h>
 #include <stdio.h>
 #include <string.h>
 #include <dirent.h>

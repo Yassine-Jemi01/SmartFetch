@@ -2,7 +2,7 @@ CC = gcc
 MINGW_CC ?= x86_64-w64-mingw32-gcc
 CFLAGS ?= -O2
 CFLAGS += -std=c11 -Wall -Wextra
-CPPFLAGS += -I./H_code -D_GNU_SOURCE
+CPPFLAGS += -I./H_code
 LDLIBS += -lcurl
 
 GIT_HASH := $(shell git rev-parse --short HEAD 2>/dev/null || printf unknown)
