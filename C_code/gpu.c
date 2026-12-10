@@ -30,7 +30,8 @@ static int parse_vendor_line(
     snprintf(
         vname,
         vname_size,
-        "%s",
+        "%.*s",
+        (int)(vname_size - 1),
         name
     );
 
@@ -75,7 +76,8 @@ static int parse_device_line(
     snprintf(
         dname,
         dname_size,
-        "%s",
+        "%.*s",
+        (int)(dname_size - 1),
         name
     );
 
