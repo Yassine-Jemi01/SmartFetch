@@ -30,14 +30,16 @@ jobs:
           install -m 0644 sfetch.1 config.example README.md LICENSE dist/smartfetch/
           tar -C dist -czf smartfetch-linux-x86_64.tar.gz smartfetch
           sha256sum sfetch smartfetch-linux-x86_64.tar.gz > SHA256SUMS
-      - name: Publish GitHub release assets
-        uses: softprops/action-gh-release@v2
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
         with:
-          files: |
+          name: linux-release
+          path: |
             sfetch
             smartfetch-linux-x86_64.tar.gz
             SHA256SUMS
-          generate_release_notes: true
+          if-no-files-found: error
+
   windows:
     name: Build Windows release
     runs-on: windows-latest
@@ -56,8 +58,28 @@ jobs:
             mingw-w64-x86_64-curl
       - name: Build Windows executable
         run: make windows
-      - name: Upload Windows release asset
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: sfetch.exe
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:
-          files: sfetch.exe
-          generate_release_notes: false
+          files: |
+            dist/linux-release/sfetch
+            dist/linux-release/smartfetch-linux-x86_64.tar.gz
+            dist/linux-release/SHA256SUMS
+            dist/windows-release/sfetch.exe
+          generate_release_notes: true

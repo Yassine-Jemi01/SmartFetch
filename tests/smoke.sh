@@ -10,6 +10,7 @@ case "$version" in
     *) echo "Unexpected version output: $version" >&2; exit 1 ;;
 esac
 
+./sfetch >/dev/null
 ./sfetch --help | grep -q -- '--json'
 ./sfetch --json > "$tmpdir/data.json"
 jq -e '

@@ -29,11 +29,9 @@
 
 ## Preview
 
-<!-- Screenshot placeholder: add docs/screenshots/default-output.png -->
-![SmartFetch terminal output](docs/screenshots/default-output.png)
-
-<!-- Screenshot placeholder: add docs/screenshots/json-output.png -->
-![SmartFetch JSON output](docs/screenshots/json-output.png)
+<!-- Screenshot placeholders: add docs/screenshots/default-output.png and
+     docs/screenshots/json-output.png after capturing output from the 1.1.0 build. -->
+> Terminal and JSON screenshots will be added with the first packaged preview.
 
 ## Supported platforms
 
