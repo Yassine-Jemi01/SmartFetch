@@ -26,7 +26,7 @@ static void get_os_name(char *out, size_t size) {
                 value[len - 1] = '\0';
                 value++;
             }
-            (void)snprintf(out, size, "%s", value);
+            (void)snprintf(out, size, "%.*s", (int)(size - 1), value);
             break;
         }
     }
