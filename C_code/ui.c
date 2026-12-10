@@ -572,69 +572,41 @@ void render_ui(const SystemData *data) {
 }
 
 void print_help(void) {
-    printf(
-        "SmartFetch (sfetch) - v%s\n",
-        SF_VERSION
-    );
-
-    printf(
-        "A fast tool to display system information with distro ASCII logo.\n\n"
-    );
-
+    printf("SmartFetch (sfetch) - v%s", SF_SEMVER);
+    if (strcmp(SF_GIT_HASH, "unknown") != 0 && SF_GIT_HASH[0] != '\0') {
+        printf(" (%s)", SF_GIT_HASH);
+    }
+    printf("\nA fast tool to display system information with distro ASCII art.\n\n");
     printf("Usage:\n");
     printf("  sfetch                  Display system information\n");
     printf("  sfetch -h, --help       Display this help message\n");
-    printf("  sfetch -u, --update     Check for new updates on GitHub\n");
+    printf("  sfetch --version        Display the semantic version\n");
+    printf("  sfetch -u, --update     Check for updates (Git builds)\n");
 }
 
 void check_for_update(void) {
+    if (strcmp(SF_GIT_HASH, "unknown") == 0 ||
+        SF_GIT_HASH[0] == '\0') {
+        printf("This SmartFetch build has no Git commit ID (archive or release build).\n");
+        printf("Installed semantic version: %s\n", SF_SEMVER);
+        printf("Commit-level update comparison is unavailable for this build.\n");
+        printf("Visit %s for releases and update instructions.\n", SF_REPO_URL);
+        return;
+    }
+
     char remote_hash[64] = "N/A";
-
     if (!fetch_latest_sha(remote_hash, sizeof(remote_hash))) {
-        printf("Could not check for updates.\n");
-        printf("Make sure you are connected to the internet.\n");
+        printf("Could not check for updates. Verify your internet connection.\n");
         return;
     }
 
-    if (strcmp(SF_VERSION, "unknown") == 0) {
-        printf(
-            "Cannot determine current version (installed without git info).\n"
-        );
-
-        printf(
-            "Latest version on GitHub: %.7s\n",
-            remote_hash
-        );
-
-        printf(
-            "To update run: git pull origin main && make && sudo make install\n"
-        );
-
-        return;
-    }
-
-    if (strncmp(remote_hash, SF_VERSION, strlen(SF_VERSION)) == 0) {
-        printf(
-            "You are on the latest version (%s).\n",
-            SF_VERSION
-        );
+    if (strncmp(remote_hash, SF_GIT_HASH, strlen(SF_GIT_HASH)) == 0) {
+        printf("You are on the latest commit (%s).\n", SF_GIT_HASH);
     } else {
-        printf("A new update is available!\n");
-
-        printf(
-            "Current version : %s\n",
-            SF_VERSION
-        );
-
-        printf(
-            "Latest version  : %.7s\n",
-            remote_hash
-        );
-
-        printf(
-            "\nTo update, go to the project folder and run:\n"
-        );
-
+        printf("A newer commit is available.\n");
+        printf("Current version : %s (%s)\n", SF_SEMVER, SF_GIT_HASH);
+        printf("Latest commit   : %.7s\n", remote_hash);
+        printf("\nTo update, run:\n");
         printf("  git pull origin main\n");
         printf("  make && sudo make install\n");
     }

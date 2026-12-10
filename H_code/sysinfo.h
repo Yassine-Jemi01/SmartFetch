@@ -1,9 +1,11 @@
 #ifndef SYSINFO_H
 #define SYSINFO_H
 
-#ifndef SF_VERSION
-#define SF_VERSION "unknown"
+#define SF_SEMVER "1.1.0"
+#ifndef SF_GIT_HASH
+#define SF_GIT_HASH "unknown"
 #endif
+#define SF_VERSION SF_SEMVER
 
 #define SF_LINE_COUNT 14
 #define SF_LINE_WIDTH 512

@@ -1,0 +1,7 @@
+# SmartFetch configuration
+# Fields are displayed in the order listed.
+show = os,kernel,uptime,os_age,cpu,cpu_temp,ram,storage,display,gpu,shell,flatpak
+# Use "auto" to select the operating-system logo automatically.
+logo = auto
+colors = true
+ascii = true

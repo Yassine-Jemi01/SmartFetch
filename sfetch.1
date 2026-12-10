@@ -1,0 +1,59 @@
+.TH SFETCH 1 "December 2026" "SmartFetch 1.1.0" "User Commands"
+.SH NAME
+sfetch \- lightweight system information display
+.SH SYNOPSIS
+.B sfetch
+.RI [ options ]
+.SH DESCRIPTION
+.B sfetch
+prints information about the operating system, kernel, CPU, memory, storage,
+display, GPU, shell and installed Flatpak applications, next to distribution
+ASCII art.
+.SH OPTIONS
+.TP
+.BR -h ", " --help
+Show help.
+.TP
+.B --version
+Show the semantic version and, when available, the Git commit identifier.
+.TP
+.BR -u ", " --update
+Check the upstream Git commit. Archive and release builds without a Git hash
+print an explanatory message instead of attempting an invalid comparison.
+.TP
+.B --no-color
+Disable terminal colors.
+.TP
+.B --no-ascii
+Hide the distribution logo.
+.TP
+.BI --logo " name"
+Select a distribution logo.
+.TP
+.B --json
+Print collected information as JSON.
+.TP
+.BI --config " path"
+Read configuration from the specified file.
+.SH FILES
+.TP
+.I /usr/share/smartfetch/Ascii_art/
+Installed distribution logos.
+.TP
+.I /usr/share/smartfetch/config.example
+Example configuration file.
+.TP
+.I ~/.config/smartfetch/config
+Per-user configuration file (XDG_CONFIG_HOME is respected).
+.SH BUILD
+Run
+.B make
+to build and
+.B sudo make install
+to install. Run
+.B sudo make uninstall
+to remove the installed binary, manual page and shared data.
+.SH BUGS
+Report bugs at https://github.com/Yassine-Jemi01/SmartFetch/issues
+.SH LICENSE
+MIT
