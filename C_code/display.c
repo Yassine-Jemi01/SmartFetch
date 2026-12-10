@@ -2,6 +2,10 @@
 #include <string.h>
 #include <dirent.h>
 #include <limits.h>
+
+#ifndef PATH_MAX
+#define PATH_MAX 4096
+#endif
 #include "sysinfo.h"
 #include "collect.h"
 
