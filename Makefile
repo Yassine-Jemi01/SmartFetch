@@ -6,7 +6,7 @@ CPPFLAGS += -I./H_code -D_GNU_SOURCE
 LDLIBS += -lcurl
 
 GIT_HASH := $(shell git rev-parse --short HEAD 2>/dev/null || printf unknown)
-CPPFLAGS += -DSF_GIT_HASH=\\\"$(GIT_HASH)\\\"
+CPPFLAGS += -DSF_GIT_HASH='"$(GIT_HASH)"'
 
 PREFIX ?= /usr/local
 DATA_DIR = /usr/share/smartfetch
@@ -46,7 +46,7 @@ $(TARGET): $(OBJ)
 
 windows:
 	$(MINGW_CC) -std=c11 -Wall -Wextra -O2 -I./H_code \
-		-DSF_GIT_HASH=\\\"$(GIT_HASH)\\\" \
+		-DSF_GIT_HASH='"$(GIT_HASH)"' \
 		C_code/main.c C_code/ui.c C_code/config.c C_code/collect_windows.c \
 		-o sfetch.exe -lcurl -ladvapi32 $(MINGW_CURL_LIBS)
 

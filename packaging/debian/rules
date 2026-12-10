@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(MAKE) CFLAGS="-O2 -std=c11 -Wall -Wextra"
+
+override_dh_auto_install:
+	$(MAKE) PREFIX=/usr DESTDIR=$(CURDIR)/debian/tmp install
+
+override_dh_auto_clean:
+	$(MAKE) clean

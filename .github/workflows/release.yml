@@ -1,0 +1,63 @@
+name: SmartFetch Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    name: Build Linux release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libcurl4-openssl-dev
+      - name: Build
+        run: |
+          make clean
+          make CFLAGS="-O2 -std=c11 -Wall -Wextra -Werror"
+      - name: Package release archive
+        run: |
+          mkdir -p dist/smartfetch/Ascii_art
+          install -m 0755 sfetch dist/smartfetch/sfetch
+          install -m 0644 Ascii_art/*.txt dist/smartfetch/Ascii_art/
+          install -m 0644 sfetch.1 config.example README.md LICENSE dist/smartfetch/
+          tar -C dist -czf smartfetch-linux-x86_64.tar.gz smartfetch
+          sha256sum sfetch smartfetch-linux-x86_64.tar.gz > SHA256SUMS
+      - name: Publish GitHub release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            sfetch
+            smartfetch-linux-x86_64.tar.gz
+            SHA256SUMS
+          generate_release_notes: true
+  windows:
+    name: Build Windows release
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-curl
+      - name: Build Windows executable
+        run: make windows
+      - name: Upload Windows release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sfetch.exe
+          generate_release_notes: false

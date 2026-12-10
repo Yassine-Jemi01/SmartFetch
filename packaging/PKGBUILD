@@ -1,0 +1,23 @@
+# Maintainer: Yassine Jemi
+pkgname=smartfetch
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Lightweight system information tool written in C"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Yassine-Jemi01/SmartFetch"
+license=('MIT')
+depends=('curl')
+makedepends=('gcc' 'make')
+source=("git+${url}.git#tag=v${pkgver}")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/SmartFetch"
+    make
+}
+
+package() {
+    cd "${srcdir}/SmartFetch"
+    make PREFIX=/usr DESTDIR="${pkgdir}" install
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

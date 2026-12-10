@@ -1,0 +1,15 @@
+Source: smartfetch
+Section: utils
+Priority: optional
+Maintainer: Yassine Jemi <maintainer@example.invalid>
+Build-Depends: debhelper-compat (= 13), gcc, make, libcurl4-openssl-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/Yassine-Jemi01/SmartFetch
+
+Package: smartfetch
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libcurl4
+Description: lightweight system information tool
+ SmartFetch is a lightweight system information utility written in C.
+ It displays system details and distribution ASCII art in the terminal.

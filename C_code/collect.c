@@ -6,9 +6,7 @@
 
 void set_default(char *out, size_t size) {
     if (!out || size == 0) return;
-
-    strncpy(out, "N/A", size - 1);
-    out[size - 1] = '\0';
+    (void)snprintf(out, size, "N/A");
 }
 
 static void initialize_data(SystemData *data) {
@@ -48,9 +46,7 @@ static void initialize_data(SystemData *data) {
 }
 
 void collect_system_data(SystemData *data) {
-    if (!data) {
-        return;
-    }
+    if (!data) return;
     memset(data, 0, sizeof(*data));
     initialize_data(data);
 

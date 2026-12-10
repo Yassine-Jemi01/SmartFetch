@@ -72,8 +72,10 @@ int sf_config_load(SfConfig *config, const char *path) {
     while (fgets(line, sizeof(line), fp)) {
         line_number++;
         if (!strchr(line, '\n') && !feof(fp)) { invalid = 1; break; }
+        char *comment = strchr(line, '#');
+        if (comment) *comment = '\0';
         char *entry = trim(line);
-        if (!*entry || *entry == '#') continue;
+        if (!*entry) continue;
         char *equals = strchr(entry, '=');
         if (!equals) { invalid = 1; break; }
         *equals = '\0';
