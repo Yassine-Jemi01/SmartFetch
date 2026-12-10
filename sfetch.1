@@ -6,45 +6,59 @@ sfetch \- lightweight system information display
 .RI [ options ]
 .SH DESCRIPTION
 .B sfetch
-prints information about the operating system, kernel, CPU, memory, storage,
-display, GPU, shell and installed Flatpak applications, next to distribution
-ASCII art.
+prints system information next to distribution ASCII art. Linux collectors
+include CPU and thermal data, memory and RAM type, storage, display, GPU,
+desktop/session, terminal, battery, DMI model, network and available package
+manager counts. FreeBSD, OpenBSD and macOS provide supported base fields.
 .SH OPTIONS
 .TP
 .BR -h ", " --help
 Show help.
 .TP
 .B --version
-Show the semantic version and, when available, the Git commit identifier.
+Show semantic version and optional Git commit identifier.
 .TP
 .BR -u ", " --update
-Check the upstream Git commit. Archive and release builds without a Git hash
-print an explanatory message instead of attempting an invalid comparison.
+Check upstream commit. Archive builds without a Git hash print an explanation
+and do not attempt an invalid comparison.
 .TP
 .B --no-color
-Disable terminal colors.
+Disable ANSI colors.
 .TP
 .B --no-ascii
-Hide the distribution logo.
+Hide distribution ASCII art.
 .TP
 .BI --logo " name"
-Select a distribution logo.
+Force a logo by name. Supported names include arch, cachyos, endeavouros,
+debian, fedora, linuxmint, ubuntu, windows, opensuse, nixos, gentoo, manjaro,
+popos, kali, alpine, macos and freebsd.
 .TP
 .B --json
-Print collected information as JSON.
+Print all collected data as valid JSON without art or colors.
 .TP
 .BI --config " path"
-Read configuration from the specified file.
+Load configuration from a specific path.
+.SH CONFIGURATION
+The default file is
+.I ~/.config/smartfetch/config
+(or
+.I $XDG_CONFIG_HOME/smartfetch/config
+when XDG_CONFIG_HOME is set). It uses simple
+.B key = value
+lines, with # comments. Supported keys are show, logo, colors and ascii.
+Command-line options override configuration values. See
+.I /usr/share/smartfetch/config.example
+for a commented example.
 .SH FILES
 .TP
 .I /usr/share/smartfetch/Ascii_art/
 Installed distribution logos.
 .TP
 .I /usr/share/smartfetch/config.example
-Example configuration file.
+Example configuration.
 .TP
 .I ~/.config/smartfetch/config
-Per-user configuration file (XDG_CONFIG_HOME is respected).
+Per-user configuration.
 .SH BUILD
 Run
 .B make
