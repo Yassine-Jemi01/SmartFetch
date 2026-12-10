@@ -1,0 +1,59 @@
+name: SmartFetch CI
+
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux / ${{ matrix.compiler }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and analysis dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libcurl4-openssl-dev jq cppcheck
+      - name: Build with warnings as errors
+        run: |
+          make clean
+          make CC=${{ matrix.compiler }} CFLAGS="-O2 -std=c11 -Wall -Wextra -Werror"
+      - name: Run smoke tests
+        run: sh tests/smoke.sh
+      - name: Check archive build update behavior
+        run: |
+          make clean
+          make CC=${{ matrix.compiler }} CFLAGS="-O2 -std=c11 -Wall -Wextra -Werror" GIT_HASH=unknown
+          ./sfetch --update | grep -q "without a Git commit ID"
+      - name: Run cppcheck
+        run: |
+          cppcheck --error-exitcode=1 --enable=warning,performance,portability \
+            --inline-suppr --suppress=missingIncludeSystem C_code H_code
+
+  windows:
+    name: Windows / MinGW
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-curl
+      - name: Build Windows executable
+        run: make windows

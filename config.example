@@ -1,0 +1,12 @@
+# SmartFetch configuration
+# Comma-separated field keys determine visibility and order.
+show = os,kernel,uptime,os_age,cpu,cpu_temp,ram,storage,display,gpu,shell,flatpak,de_wm,session,terminal,terminal_font,battery,host,model,network,interface,nix,snap,brew,cargo
+
+# Logo: auto, arch, cachyos, endeavouros, debian, fedora, linuxmint,
+# ubuntu, windows, opensuse, nixos, gentoo, manjaro, popos, kali,
+# alpine, macos, or freebsd.
+logo = auto
+
+# Enable or disable ANSI colors and distribution ASCII art.
+colors = true
+ascii = true

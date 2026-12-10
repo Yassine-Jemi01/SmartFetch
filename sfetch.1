@@ -1,0 +1,73 @@
+.TH SFETCH 1 "December 2026" "SmartFetch 1.1.0" "User Commands"
+.SH NAME
+sfetch \- lightweight system information display
+.SH SYNOPSIS
+.B sfetch
+.RI [ options ]
+.SH DESCRIPTION
+.B sfetch
+prints system information next to distribution ASCII art. Linux collectors
+include CPU and thermal data, memory and RAM type, storage, display, GPU,
+desktop/session, terminal, battery, DMI model, network and available package
+manager counts. FreeBSD, OpenBSD and macOS provide supported base fields.
+.SH OPTIONS
+.TP
+.BR -h ", " --help
+Show help.
+.TP
+.B --version
+Show semantic version and optional Git commit identifier.
+.TP
+.BR -u ", " --update
+Check upstream commit. Archive builds without a Git hash print an explanation
+and do not attempt an invalid comparison.
+.TP
+.B --no-color
+Disable ANSI colors.
+.TP
+.B --no-ascii
+Hide distribution ASCII art.
+.TP
+.BI --logo " name"
+Force a logo by name. Supported names include arch, cachyos, endeavouros,
+debian, fedora, linuxmint, ubuntu, windows, opensuse, nixos, gentoo, manjaro,
+popos, kali, alpine, macos and freebsd.
+.TP
+.B --json
+Print all collected data as valid JSON without art or colors.
+.TP
+.BI --config " path"
+Load configuration from a specific path.
+.SH CONFIGURATION
+The default file is
+.I ~/.config/smartfetch/config
+(or
+.I $XDG_CONFIG_HOME/smartfetch/config
+when XDG_CONFIG_HOME is set). It uses simple
+.B key = value
+lines, with # comments. Supported keys are show, logo, colors and ascii.
+Command-line options override configuration values. See
+.I /usr/share/smartfetch/config.example
+for a commented example.
+.SH FILES
+.TP
+.I /usr/share/smartfetch/Ascii_art/
+Installed distribution logos.
+.TP
+.I /usr/share/smartfetch/config.example
+Example configuration.
+.TP
+.I ~/.config/smartfetch/config
+Per-user configuration.
+.SH BUILD
+Run
+.B make
+to build and
+.B sudo make install
+to install. Run
+.B sudo make uninstall
+to remove the installed binary, manual page and shared data.
+.SH BUGS
+Report bugs at https://github.com/Yassine-Jemi01/SmartFetch/issues
+.SH LICENSE
+MIT
